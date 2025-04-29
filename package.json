@@ -1,0 +1,49 @@
+{
+  "name": "iobroker.same-multi-view",
+  "version": "0.0.1",
+  "description": "Same View In Multiple View IN Widget",
+  "author": {
+    "name": "gokturk413",
+    "email": "gokturk413@gmail.com"
+  },
+  "homepage": "https://github.com/gokturk413/ioBroker.same-multi-view",
+  "license": "MIT",
+  "keywords": [
+    "View_In_Widget",
+    "Multi_View"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gokturk413/ioBroker.same-multi-view.git"
+  },
+  "engines": {
+    "node": ">= 20"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@alcalzone/release-script": "^3.8.0",
+    "@alcalzone/release-script-plugin-iobroker": "^3.7.2",
+    "@alcalzone/release-script-plugin-license": "^3.7.0",
+    "@alcalzone/release-script-plugin-manual-review": "^3.7.0",
+    "@iobroker/adapter-dev": "^1.4.0",
+    "@iobroker/testing": "^5.0.4"
+  },
+  "main": "widgets/same-multi-view.html",
+  "files": [
+    "widgets/**/!(tsconfig|tsconfig.*|.eslintrc).json",
+    "widgets/**/*.{html,css,png,svg,jpg,js}",
+    "www/",
+    "io-package.json",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test:package": "mocha test/package --exit",
+    "test": "npm run test:package",
+    "translate": "translate-adapter",
+    "release": "release-script"
+  },
+  "bugs": {
+    "url": "https://github.com/gokturk413/ioBroker.same-multi-view/issues"
+  },
+  "readmeFilename": "README.md"
+}

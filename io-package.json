@@ -1,0 +1,83 @@
+{
+    "common": {
+        "name": "same-multi-view",
+        "version": "0.0.1",
+        "news": {
+            "0.0.1": {
+                "en": "initial release",
+                "de": "Erstveröffentlichung",
+                "ru": "Начальная версия",
+                "pt": "lançamento inicial",
+                "nl": "Eerste uitgave",
+                "fr": "Première version",
+                "it": "Versione iniziale",
+                "es": "Versión inicial",
+                "pl": "Pierwsze wydanie",
+                "uk": "Початкова версія",
+                "zh-cn": "首次出版"
+            }
+        },
+        "titleLang": {
+            "en": "Same Multi View In Widget",
+            "de": "Gleiche Multi -View im Widget",
+            "ru": "Тот же мульти -представление в виджете",
+            "pt": "Mesma visualização múltipla no widget",
+            "nl": "Dezelfde multi -weergave in widget",
+            "fr": "Même vue multipliée dans le widget",
+            "it": "Stessa vista multipla in widget",
+            "es": "Misma vista múltiple en widget",
+            "pl": "Ten sam wielopokwiat w widżecie",
+            "uk": "Той самий мульти -перегляд у віджеті",
+            "zh-cn": "小部件中相同的多视图"
+        },
+        "desc": {
+            "en": "Same View In Multiple View IN Widget",
+            "de": "Gleiche Ansicht in mehrerer Ansicht im Widget",
+            "ru": "То же самое представление в нескольких представлениях в виджете",
+            "pt": "Mesma visão em várias visualizações no widget",
+            "nl": "Dezelfde weergave in meerdere weergaven in widget",
+            "fr": "Même vue dans plusieurs vues dans le widget",
+            "it": "Stessa vista in più vista nel widget",
+            "es": "Misma vista en múltiples vista en widget",
+            "pl": "Ten sam widok w wielu widoku w widżecie",
+            "uk": "Той же вигляд у декількох перегляді у віджеті",
+            "zh-cn": "小部件中的多视图中的相同视图"
+        },
+        "authors": [
+            "gokturk413 <gokturk413@gmail.com>"
+        ],
+        "keywords": [
+            "View_In_Widget",
+            "Multi_View"
+        ],
+        "licenseInformation": {
+            "type": "free",
+            "license": "MIT"
+        },
+        "platform": "Javascript/Node.js",
+        "icon": "same-multi-view.png",
+        "enabled": true,
+        "extIcon": "https://raw.githubusercontent.com/gokturk413/ioBroker.same-multi-view/main/admin/same-multi-view.png",
+        "readme": "https://github.com/gokturk413/ioBroker.same-multi-view/blob/main/README.md",
+        "loglevel": "info",
+        "tier": 3,
+        "restartAdapters": [
+            "vis"
+        ],
+        "onlyWWW": true,
+        "noConfig": true,
+        "singleton": true,
+        "type": "visualization-widgets",
+        "mode": "once",
+        "dependencies": [
+            "vis"
+        ],
+        "globalDependencies": []
+    },
+    "native": {
+        "option1": true,
+        "option2": "42"
+    },
+    "objects": [],
+    "instanceObjects": []
+}

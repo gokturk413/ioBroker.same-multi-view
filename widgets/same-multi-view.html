@@ -1,0 +1,403 @@
+<!--
+    ioBroker.vis same-multi-view Widget-Set
+
+    version: "0.0.1"
+
+    Copyright 2025 gokturk413 gokturk413@gmail.com
+-->
+<!-- here you can include so many css as you want -->
+<link rel="stylesheet" href="widgets/same-multi-view/css/style.css" />
+<!-- here you can include so many js-files as you want -->
+<script type="text/javascript" src="widgets/same-multi-view/js/same-multi-view.js"></script>
+
+<style>
+.iframe-container {
+    display: none;
+    position: fixed;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+
+.iframe-container.visible {
+    display: block;
+}
+
+.iframe-container .popup-header {
+    padding: 10px 15px;
+    background: #f5f5f5;
+    border-bottom: 1px solid #ddd;
+    cursor: move;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 20px;
+}
+
+.iframe-container .popup-title {
+    font-weight: bold;
+    flex-grow: 1;
+}
+
+.iframe-container .popup-close {
+    cursor: pointer;
+    font-size: 20px;
+    color: #666;
+    margin-left: 15px;
+}
+
+.iframe-container .popup-content {
+    height: calc(100% - 41px);
+    overflow: hidden;
+}
+
+.iframe-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.svg-container {
+    cursor: pointer;
+}
+
+.svg-preview {
+    position: relative;
+    margin-bottom: 10px;
+}
+
+.svg-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0,0,0,0.7);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.svg-preview:hover .svg-overlay {
+    opacity: 1;
+}
+
+.svg-editor {
+    margin-bottom: 10px;
+}
+
+.svg-input {
+    width: 100%;
+    height: 100px;
+    padding: 5px;
+    font-size: 12px;
+    font-family: monospace;
+}
+
+.svg-preview {
+    width: 100%;
+    height: 200px;
+    border: 1px solid #ccc;
+    padding: 5px;
+    overflow: auto;
+}
+</style>
+
+<!--
+    ioBroker.vis same-multi-view Widget-Set
+
+    version: "0.0.1"
+
+    Copyright 2025 gokturk413 gokturk413@gmail.com
+-->
+<!-- here you can include so many css as you want -->
+<link rel="stylesheet" href="widgets/same-multi-view/css/style.css" />
+<!-- here you can include so many js-files as you want -->
+<script type="text/javascript" src="widgets/same-multi-view/js/same-multi-view.js"></script>
+
+<!--
+    ioBroker.vis same-multi-view Widget-Set
+
+    version: "0.0.1"
+
+    Copyright 2025 gokturk413 gokturk413@gmail.com
+-->
+<!-- here you can include so many css as you want -->
+<link rel="stylesheet" href="widgets/same-multi-view/css/style.css" />
+<!-- here you can include so many js-files as you want -->
+<script type="text/javascript" src="widgets/same-multi-view/js/same-multi-view.js"></script>
+
+<!-- the full description of format in data-vis-attrs can be found here:
+    https://github.com/ioBroker/ioBroker.vis/blob/master/www/js/visEditInspect.js#L39
+
+    ----------------------------------------------------------
+    Mandatory XML attributes:
+        id="tplSame-multi-viewWIDGETNAME"
+        type="text/ejs"
+        class="vis-tpl"
+
+        "type" and "class" are always the same. "id" is unique and must start with "tplSETNAME" and ends with widget name. Use camel-case for it.
+
+    ----------------------------------------------------------
+    data-vis-attrs - divided with semicolon the list of attributes, like attr1/id;attr2/color
+        Full format of one attribute is: attr_name(start-end)[default_value]/type,idFilter/onChangeFunc
+            attr_name - the name of the attribute, e.g. "myID"
+            start-end - creates automatically attributes from attr_namestart to attr_nameend, like "myID(1-3)" creates myID1, myID2, myID3
+            default_value - by creation of widget this attribute will be filled with this value, e.g. "myID[#001122]/color"
+            type - some predefined types have edit helpers, else it will be shown as text field
+
+                Type format:
+                      id - Object ID Dialog
+                      checkbox
+                      image - image
+                      number,min,max,step - non-float number. min,max,step are optional
+                      color - color picker
+                      views - Name of the view
+                      effect - jquery UI show/hide effects
+                      eff_opt - additional option to effect slide (up, down, left, right)
+                      fontName - Font name
+                      slider,min,max,step - Default step is ((max - min) / 100)
+                      select,value1,value2,... - dropdown select
+                      nselect,value1,value2,... - same as select, but without translation of items
+                      style,fileFilter,nameFilter,attrFilter
+                      custom,functionName,options,... - custom editor - functionName is starting from vis.binds.[widgetset.funct]. E.g. custom/timeAndWeather.editWeather,short
+                      group.name - define new or old group. All following attributes belongs to new group till new group.xyz
+                      group.name/byindex - like group, but all following attributes will be grouped by ID. Like group.windows/byindex;slide(1-4)/id;slide_type(1-4)/select,open,closed  Following groups will be created Windows1(slide1,slide_type1), Windows2(slide2,slide_type2), Windows3(slide3,slide_type3), Windows4(slide4,slide_type4)
+                      text - dialog box with html editor
+                      html - dialog box with html editor
+
+                If type is "id", you can define filer for "Select ID Dialog", like "myID/id,level.temperature".
+                Additionally you can define callback(onChangeFunc), which will be called if this attribute was changed by user for different purposes: validate entry, fill other attributes, ...
+
+        You can define additional data-vis-attrs line: data-vis-attrs0, data-vis-attrs1. Anyway data-vis-attrs must be there. You may not skip numbers.
+        E.g. in "data-vis-attrs="A;" data-vis-attrs1="B" attribute B will be not parsed.
+
+    --------------------------------------------------------
+    data-vis-type
+        Help information for user. Used for search.
+        You can define more than one type divided by comma.
+        There are following common types, but you can use your own specific types:
+            ctrl   - widget that can write some Object IDs
+            val    - widget that shows some information from Object IDs
+            static - widget do not read information from Object IDs or URL
+            button - button widget
+            dimmer - dimmer widget
+            weather - weather widget
+            ...
+
+    --------------------------------------------------------
+    data-vis-set
+        Name of the widget set. Must be equal to the name of this HTML file
+
+    --------------------------------------------------------
+    data-vis-prev
+        Html code used as preview of this widget. If widget is complex you can just use image as preview:
+        data-vis-prev='<img src="widgets/hqwidgets/img/prev/Prev_tplSame-multi-viewShowInstance.png"></img>'
+        Of course the image must exist.
+
+    --------------------------------------------------------
+    data-vis-name
+        Readable name of widget shown in vis editor.
+
+    --------------------------------------------------------
+    data-vis-beta="true"
+        Shows "BETA" symbol in vis editor by preview
+
+    --------------------------------------------------------
+    data-vis-update-style="true"
+        Call redraw of widget if some of the CSS styles in editor for this widget was changed
+
+    You can read about Magic tags here: http://canjs.com/guides/EJS.html
+    Following magic tags are exist:
+        <% %> - execute javascript
+        <%= %> - place escaped result to HTML document
+        <%== %> - place unescaped result to HTML document
+
+    You can do "if" conditions and "for" cycles.
+
+-->
+<script id="tplSame-multi-viewShowInstance"
+        type="text/ejs"
+        class="vis-tpl"
+        data-vis-prev='<div id="prev_tplSame-multi-viewShowInstance" style="position: relative; text-align: initial;padding: 4px "><div class="vis-widget_prev " style="width: 280px; height: 159px;" > <div class="same-multi-view-class vis-widget-prev-body " style="padding:2px"> SVG and iFrame Widget </div>'
+        data-vis-attrs="svg_text/text;popup_width[600]/number;popup_height[400]/number;popup_title/text;iframe_url/text;signalrelativepath/text;signaltext/text;signalnumber/number;"
+        data-vis-set="same-multi-view"
+        data-vis-type="helper"
+        data-vis-name="Show instance">
+    <div class="vis-widget <%== this.data.attr('class') %>" style="width:230px; height:auto;" id="<%= this.data.attr('wid') %>" >
+        <div class="same-multi-view-class vis-widget-body <%== this.data.attr('class') %>" style="padding:2px" >
+            <% 
+            // Get widget parameters
+            let iframeUrl = this.data.attr('iframe_url') || '';
+            const signalrelativepath = this.data.attr('signalrelativepath');
+            const signaltext = this.data.attr('signaltext');
+            const signalnumber = this.data.attr('signalnumber');
+            
+            // Process iframe URL
+            if (iframeUrl) {
+                try {
+                
+
+                    // Split URL and hash
+                    const [baseUrl, hash] = iframeUrl.split('#');
+                    
+                    // Build query string
+                    const params = new URLSearchParams();
+                    if (signalrelativepath) params.append('signalrelativepath', signalrelativepath);
+                    if (signaltext) params.append('signaltext', signaltext);
+                    if (signalnumber !== undefined) params.append('signalnumber', signalnumber);
+                    
+                    // Combine all parts
+                    let finalUrl = baseUrl;
+                    const queryString = params.toString();
+                    
+                    if (queryString) {
+                        finalUrl += (baseUrl.includes('?') ? '&' : '?') + queryString;
+                    }
+                    
+                    if (hash) {
+                        finalUrl += '#' + hash;
+                    }
+                    
+                    iframeUrl = finalUrl;
+                    console.log('Updated iframe URL:', iframeUrl);
+                } catch (err) {
+                    console.error('Error processing iframe URL:', err, 'Original URL:', this.data.attr('iframe_url'));
+                }
+            }
+            %>
+            
+            <% if (this.data.attr('svg_text')) { %>
+                <div class="svg-container" onclick="vis.binds['same-multi-view'].OpenPopup('<%= this.data.attr('wid') %>')">
+                    <%== this.data.attr('svg_text') %>
+                </div>
+                <% if (iframeUrl) { %>
+                    <div id="iframe-container-<%= this.data.attr('wid') %>" class="iframe-container">
+                        <div class="popup-header">
+                            <span class="popup-title"><%= this.data.attr('popup_title') || 'SVG View' %></span>
+                            <span class="popup-close" onclick="vis.binds['same-multi-view'].ClosePopup('<%= this.data.attr('wid') %>')">&times;</span>
+                        </div>
+                        <div class="popup-content">
+                            <iframe src="<%= iframeUrl %>" frameborder="0"></iframe>
+                        </div>
+                    </div>
+                <% } %>
+            <% } %>
+        </div>
+    </div>
+</script>
+
+<script id="tplSame-multi-viewUrlParams"
+        type="text/ejs"
+        class="vis-tpl"
+        data-vis-prev='<div id="prev_tplSame-multi-viewUrlParams" style="position: relative; text-align: initial;padding: 4px "><div class="vis-widget_prev " style="width: 280px; height: 159px;" > <div class="same-multi-view-class vis-widget-prev-body " style="padding:2px"> URL Parameters Widget </div>'
+        data-vis-set="same-multi-view"
+        data-vis-type="helper"
+        data-vis-name="URL Parameters">
+    <div class="vis-widget <%== this.data.attr('class') %>" style="width:230px; height:auto;" id="<%= this.data.attr('wid') %>" >
+        <div class="same-multi-view-class vis-widget-body <%== this.data.attr('class') %>" style="padding:2px" >
+            <% 
+            // Get full URL
+            const fullUrl = window.location.href;
+            console.log('Full URL:', fullUrl);
+
+            // Parse URL parameters
+            let signalrelativepath = '';
+            let signaltext = '';
+            let signalnumber = '';
+
+            // Extract parameters from URL
+            const url = new URL(fullUrl);
+            const params = url.searchParams;
+            
+            signalrelativepath = params.get('signalrelativepath') || '';
+            signaltext = params.get('signaltext') || '';
+            signalnumber = params.get('signalnumber');
+
+            console.log('Parsed parameters:', {
+                signalrelativepath,
+                signaltext,
+                signalnumber
+            });
+
+            // Store values in vis
+            if (signaltext) {
+                vis.setValue('local_signaltext', signaltext);
+            }
+            if (signalnumber !== null) {
+                vis.setValue('local_signalnumber', parseFloat(signalnumber) || signalnumber);
+            }
+            if (signalrelativepath) {
+                vis.setValue('local_signalrelativepath', signalrelativepath);
+            }
+
+            // Create and set full datapoint path
+            if (signalrelativepath && signaltext) {
+                const fullPath = signalrelativepath + signaltext;
+                console.log('Setting full path:', fullPath);
+                vis.setValue('local_fulldatapointpath', fullPath);
+            }
+            %>
+            <div style="font-size: 12px; font-family: monospace;">
+                <div style="font-weight: bold; color: #333; margin-bottom: 8px; font-size: 13px;">URL Parameters:</div>
+                <div style="color: #666; margin-bottom: 8px;">
+                    <div style="margin-top: 5px;">
+                        Full URL: <span style="color: #0066cc;"><%= fullUrl %></span>
+                    </div>
+
+                    <div style="margin-top: 10px; border-top: 1px solid #eee; padding-top: 10px;">
+                        <div style="font-weight: bold; margin-bottom: 5px;">Local States:</div>
+                        
+                        <div style="margin-top: 5px;">
+                            <span style="color: #666;">local_signaltext:</span>
+                            <span style="color: #0066cc;"><%= vis.states['local_signaltext'] ? vis.states['local_signaltext'].val : '' %></span>
+                        </div>
+
+                        <div style="margin-top: 5px;">
+                            <span style="color: #666;">local_signalnumber:</span>
+                            <span style="color: #0066cc;"><%= vis.states['local_signalnumber'] ? vis.states['local_signalnumber'].val : '' %></span>
+                        </div>
+
+                        <div style="margin-top: 5px;">
+                            <span style="color: #666;">local_signalrelativepath:</span>
+                            <span style="color: #0066cc;"><%= vis.states['local_signalrelativepath'] ? vis.states['local_signalrelativepath'].val : '' %></span>
+                        </div>
+
+                        <div style="margin-top: 5px;">
+                            <span style="color: #666;">local_fulldatapointpath:</span>
+                            <span style="color: #0066cc;"><%= vis.states['local_fulldatapointpath'] ? vis.states['local_fulldatapointpath'].val : '' %></span>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 10px; border-top: 1px solid #eee; padding-top: 10px;">
+                        <div style="font-weight: bold; margin-bottom: 5px;">URL Parameters:</div>
+                        
+                        <% if (signalrelativepath) { %>
+                            <div style="margin-top: 5px;">
+                                Signal Relative Path: <span style="color: #0066cc;"><%= signalrelativepath %></span>
+                            </div>
+                        <% } %>
+                        <% if (signaltext) { %>
+                            <div style="margin-top: 5px;">
+                                Signal Text: <span style="color: #0066cc;"><%= signaltext %></span>
+                            </div>
+                        <% } %>
+                        <% if (signalnumber !== null) { %>
+                            <div style="margin-top: 5px;">
+                                Signal Number: <span style="color: #0066cc;"><%= signalnumber %></span>
+                            </div>
+                        <% } %>
+                        <% if (signalrelativepath && signaltext) { %>
+                            <div style="margin-top: 8px; border-top: 1px solid #eee; padding-top: 8px;">
+                                Full Path: <span style="color: #0066cc;"><%= signalrelativepath %><%= signaltext %></span>
+                            </div>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</script>
